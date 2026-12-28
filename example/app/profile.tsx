@@ -15,7 +15,7 @@ const ProfileScreen: React.FC = () => {
     email: 'gokul@gmail.com',
   };
   useEffect(() => {
-    trackScreen('ProfileScreen', {
+    trackScreen('ProfileScreen', (globalThis as any).e2eTrackOptions ?? { // e2eTrackOptions: test hook
       variables,
       customProperties,
       userDetails,
@@ -26,7 +26,7 @@ const ProfileScreen: React.FC = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: "white", paddingTop: 40 }}>
       <View style={styles.container}>
         <View style={styles.header}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             onPress={() => router.back()}
             style={styles.backIcon}>
             <Text>Back</Text>
@@ -34,7 +34,7 @@ const ProfileScreen: React.FC = () => {
           <Text style={styles.screenTitle}>Profile Screen</Text>
         </View>
         <View style={styles.content}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             onPress={async () => {
               await trackEvent('ProfileScreen', { test: {} });
             }}

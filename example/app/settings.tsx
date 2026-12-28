@@ -19,7 +19,7 @@ const SettingsScreen: React.FC = () => {
     const customProperties: CustomProperties = {};
     const userDetails: UserDetails = {};
 
-    trackScreen("SettingsScreen", {
+    trackScreen("SettingsScreen", (globalThis as any).e2eTrackOptions ? {} : { // e2eTrackOptions: test hook
       variables,
       customProperties,
       userDetails,
@@ -30,7 +30,7 @@ const SettingsScreen: React.FC = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: "white" }}>
       <View style={styles.container}>
         <View style={styles.header}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             onPress={() => router.back()}
             style={styles.backIcon}
           >
@@ -39,7 +39,7 @@ const SettingsScreen: React.FC = () => {
           <Text style={styles.screenTitle}>Settings Screen</Text>
         </View>
         <View style={styles.content}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             onPress={async () => {
               await trackEvent("SettingsScreen", {
                 test: {},

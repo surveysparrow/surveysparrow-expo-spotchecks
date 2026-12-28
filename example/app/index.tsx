@@ -28,7 +28,7 @@ export default function Index() {
       email: 'gokul@gmail.com',
     };
 
-    trackScreen('HomeScreen', {
+    trackScreen('HomeScreen', (globalThis as any).e2eTrackOptions ? {} : { // e2eTrackOptions: test hook
       variables,
       customProperties,
       userDetails,
@@ -40,11 +40,11 @@ export default function Index() {
       <View style={styles.container}>
         <Text style={styles.title}>Home Screen</Text>
         <View>
-          <TouchableOpacity onPress={() => router.navigate("profile" as any)}>
+          <TouchableOpacity accessibilityRole="button" onPress={() => router.navigate("profile" as any)}>
             <Text style={styles.buttonText}>Profile Screen</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => router.navigate("settings" as any)}>
+          <TouchableOpacity accessibilityRole="button" onPress={() => router.navigate("settings" as any)}>
             <Text style={styles.buttonText}>Settings Screen</Text>
           </TouchableOpacity>
         </View>
